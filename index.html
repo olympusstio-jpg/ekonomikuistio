@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuis Ekonomi Kelas XI – Bersama Tio</title>
+<style>
+:root{--t:#10131f;--t2:#445068;--ac:#0a84ff;--ok:#1fb85c;--no:#f0455a;--sh:rgba(30,50,120,.22);--w:rgba(255,255,255,.34);--w2:rgba(255,255,255,.07);--e:rgba(255,255,255,.7);--bg:#cfe3ff}
+@media(prefers-color-scheme:dark){:root{--t:#f5f7ff;--t2:#b5bdd6;--sh:rgba(0,0,0,.5);--w:rgba(255,255,255,.16);--w2:rgba(255,255,255,.03);--e:rgba(255,255,255,.35);--bg:#0a0f24}}
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;color:var(--t);background:radial-gradient(circle at 15% 10%,#8fd0ff,transparent 45%),radial-gradient(circle at 90% 30%,#ffb3e0,transparent 45%),radial-gradient(circle at 30% 100%,#ffe29a,transparent 50%),var(--bg);min-height:100vh;padding:max(16px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));overflow-x:hidden}
+@media(prefers-color-scheme:dark){body{background:radial-gradient(circle at 15% 10%,#1e4fd6,transparent 45%),radial-gradient(circle at 90% 30%,#9b2a8a,transparent 45%),radial-gradient(circle at 30% 100%,#a8641a,transparent 50%),var(--bg)}}
+.orb{position:fixed;border-radius:50%;z-index:-1;pointer-events:none}
+.o1{width:170px;height:170px;background:linear-gradient(145deg,#4fa9ff,#6a5cff);top:90px;right:6%}
+.o2{width:120px;height:120px;background:linear-gradient(145deg,#ff7ab8,#ffb36b);top:52%;left:3%}
+.o3{width:210px;height:210px;background:linear-gradient(145deg,#37d6b0,#2d8cff);bottom:4%;right:12%}
+@media(prefers-reduced-motion:no-preference){.o1{animation:fl 9s ease-in-out infinite alternate}.o2{animation:fl 11s ease-in-out infinite alternate-reverse}.o3{animation:fl 13s ease-in-out infinite alternate}@keyframes fl{to{transform:translate(-26px,34px)}}.pop{animation:pop .35s}@keyframes pop{from{transform:translateY(8px) scale(.98);opacity:0}}}
+main{max-width:640px;margin:0 auto}
+.lg{position:relative;background:linear-gradient(135deg,var(--w),var(--w2));-webkit-backdrop-filter:blur(16px) saturate(200%) brightness(1.08);backdrop-filter:blur(16px) saturate(200%) brightness(1.08);border:1px solid var(--e);border-radius:34px;box-shadow:inset 2px 2px 1px -1px rgba(255,255,255,.9),inset -2px -2px 1px -1px rgba(255,255,255,.35),inset 0 0 26px rgba(255,255,255,.18),0 22px 50px var(--sh)}
+.lg::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 60% at 12% 0,rgba(255,255,255,.55),transparent 55%);opacity:.55;pointer-events:none}
+.card{padding:24px}
+.card>*{position:relative}
+h1{font-size:31px;letter-spacing:-.025em;line-height:1.12}
+h2{font-size:19px;line-height:1.45;font-weight:650}
+p{line-height:1.55;color:var(--t2)}
+.tio{display:flex;gap:12px;align-items:flex-end;margin:14px 0}
+.tio svg{flex:none;width:66px;height:66px;filter:drop-shadow(0 6px 8px var(--sh))}
+.bub{flex:1;padding:12px 15px;font-size:14.5px;line-height:1.5;border-radius:24px 24px 24px 8px}
+.bub b{display:block;margin-bottom:2px}
+.btn,.opt{font:inherit;color:var(--t);cursor:pointer;width:100%;text-align:left}
+.btn{border:1px solid rgba(255,255,255,.7);text-align:center;font-weight:650;color:#fff;padding:15px;border-radius:999px;background:linear-gradient(180deg,rgba(80,160,255,.95),rgba(10,110,240,.9));box-shadow:inset 0 2px 1px rgba(255,255,255,.65),0 10px 24px rgba(10,132,255,.4)}
+.btn:active,.opt:active{transform:scale(.98)}
+.btn.g{margin-top:10px;color:var(--t);background:linear-gradient(135deg,var(--w),var(--w2));box-shadow:inset 0 2px 1px rgba(255,255,255,.6)}
+.opt{display:block;margin-top:10px;padding:13px 16px;line-height:1.45;border-radius:22px;border:1.5px solid var(--e);background:linear-gradient(135deg,var(--w),var(--w2));box-shadow:inset 1px 1px 1px rgba(255,255,255,.7)}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt.sel{border-color:var(--ac);background:rgba(10,132,255,.25)}
+.opt.ok{border-color:var(--ok);background:rgba(31,184,92,.3)}
+.opt.no{border-color:var(--no);background:rgba(240,69,90,.28)}
+.opt:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.top{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--t2);margin-bottom:8px}
+.bar{height:10px;border-radius:9px;background:var(--w);overflow:hidden;margin-bottom:16px;box-shadow:inset 0 1px 3px var(--sh)}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#4fb0ff,#8a6dff);transition:width .35s}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--w);color:var(--t2);margin-bottom:10px;border:1px solid var(--e)}
+.hint{font-size:13px;color:var(--t2);margin-top:8px}
+.big{font-size:64px;font-weight:760;letter-spacing:-.03em;line-height:1}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--e);font-size:14.5px}
+.sp{height:14px}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<main id="app"></main>
+<script>
+var BAB=["Badan Usaha, BUMN, BUMD & Koperasi","Manajemen","Pendapatan Nasional","Ketenagakerjaan & Pengupahan"];
+var T=[0,0,0,0,0,0,0,1,1,1,1,2,2,3,3,3,3,3,3,3,3,3,3,3,3,0,1,2,3,3,0,0,0,0,0,2,2,3,3,3];
+/* tunggal: [soal, benar, salah1, salah2, salah3, penjelasan] (opsi diacak) · kompleks: [soal, [opsi], [indeks benar], penjelasan] */
+var Q=[
+["Ciri badan usaha yang membedakannya dari perusahaan adalah …","berbentuk kesatuan yuridis (formal)","berbentuk kesatuan teknis produksi","bertujuan menghasilkan barang dan jasa","bersifat konkret atau nyata","Badan usaha adalah kesatuan yuridis dan ekonomis (berbadan hukum), sedangkan perusahaan adalah kesatuan teknis tempat produksi berlangsung."],
+["Pasal 9 UU No. 19 Tahun 2003 menyatakan BUMN terdiri atas …","persero dan perum","perum dan perjan","persero dan perjan","firma, PT, dan CV","BUMN berbentuk Persero (berupa PT, saham mayoritas milik negara) dan Perum (perusahaan umum untuk pelayanan publik)."],
+["DAMRI (gambar pada soal) adalah BUMN berbentuk …","perum","persero (PT)","BUMD","koperasi","Perum DAMRI adalah Perusahaan Umum milik negara yang bergerak di angkutan publik."],
+["Salah satu peran BUMD dalam meningkatkan kemakmuran rakyat adalah …","meningkatkan perekonomian dan perkembangan daerah","mencegah monopoli swasta nasional","membantu ekspor nonmigas pemerintah pusat","mengelola seluruh cabang produksi negara","BUMD dimiliki pemerintah daerah, sehingga perannya menggerakkan ekonomi dan pembangunan di daerahnya."],
+["Koperasi yang menyediakan barang kebutuhan anggota dan non-anggota adalah koperasi …","konsumsi","produksi","simpan pinjam","jasa","Koperasi konsumsi bergerak di bidang penyediaan barang kebutuhan anggota maupun non-anggota."],
+["Simpanan anggota koperasi yang tidak dapat diambil selama menjadi anggota adalah simpanan …","pokok","sukarela","awal","modal","Simpanan pokok dibayar sekali saat masuk dan hanya dapat diambil bila keluar dari keanggotaan."],
+["Salah satu peran koperasi dalam perekonomian adalah …","mengembangkan ekonomi nasional berdasarkan asas kekeluargaan dan demokrasi ekonomi","memonopoli pasar barang kebutuhan","mengutamakan keuntungan pemilik modal","menggantikan peran pemerintah","Menurut UU Perkoperasian, koperasi membangun ekonomi nasional dengan asas kekeluargaan dan demokrasi ekonomi."],
+["Perencanaan dalam manajemen bertujuan untuk …","dijadikan pedoman dalam pengawasan","menggerakkan karyawan bekerja","menjamin kepastian gaji karyawan","membagi tugas ke tiap bagian","Rencana memuat standar dan target yang menjadi tolok ukur saat pengawasan."],
+["Kepala mandor termasuk jenjang manajemen …","tingkat pertama","puncak","menengah","administratif","Mandor mengawasi pekerja langsung di lapangan, yaitu manajemen tingkat pertama (lini pertama)."],
+["Menetapkan standar, mengukur prestasi, membandingkan dengan standar, dan mengambil tindakan korektif adalah fungsi …","controlling (pengawasan)","planning","organizing","actuating","Keempat kegiatan itu adalah tahapan pengawasan (controlling)."],
+["Yang bukan kegiatan manajemen produksi adalah …","pengumpulan data mingguan","seleksi dan desain produk","pengendalian mutu","manajemen persediaan","Manajemen produksi meliputi seleksi/desain produk, pengendalian mutu, dan persediaan."],
+["Produk WNI di luar negeri Rp1.695 M, WNI di Indonesia Rp1.800 M, WNA di Indonesia Rp1.965 M. Pernyataan yang tepat adalah …","PDB lebih besar dari PNB Indonesia","PDB sama dengan PNB Indonesia","PDB lebih kecil dari PNB Indonesia","PDB seimbang dengan PNN","PDB = 1.800 + 1.965 = Rp3.765 M, sedangkan PNB = 1.800 + 1.695 = Rp3.495 M. Jadi PDB > PNB."],
+["Pendapatan nasional Negara X Rp550 triliun, penduduk 250 juta jiwa. Pendapatan per kapita adalah …","Rp2.200.000,00","Rp2.000.000,00","Rp2.500.000,00","Rp3.700.000,00","Pendapatan per kapita = 550.000.000.000.000 ÷ 250.000.000 = Rp2.200.000."],
+["Ketenagakerjaan adalah …","segala hal yang berkaitan dengan tenaga kerja sebelum, selama, dan sesudah masa kerja","tenaga kerja yang ikut proses produksi dan mendapat upah","lapangan kerja yang disediakan pemerintah","tenaga kerja yang menerima pendapatan berupa upah","Definisi UU No. 13 Tahun 2003: segala hal yang berkaitan dengan tenaga kerja pada waktu sebelum, selama, dan sesudah masa kerja."],
+["Pernyataan yang tepat tentang angkatan kerja adalah …","penduduk usia kerja yang bekerja atau belum bekerja tetapi aktif mencari pekerjaan","orang yang tidak bekerja dan tidak mencari kerja","orang yang bersekolah atau mengurus rumah tangga","penduduk yang bekerja hanya untuk kebutuhan sendiri","Angkatan kerja = yang sudah bekerja + yang sedang mencari kerja. Pelajar dan ibu rumah tangga termasuk bukan angkatan kerja."],
+["Daerah X (pegunungan) lapangan kerjanya melimpah tetapi angkatan kerjanya sedikit; daerah Z (dataran rendah) sebaliknya. Keadaan ini dapat menyebabkan …","perpindahan tenaga kerja antardaerah","peningkatan pengangguran di daerah X","kenaikan upah di daerah Z","bangkrutnya perusahaan di daerah Z","Tenaga kerja cenderung berpindah dari daerah yang sedikit lapangan kerjanya ke daerah yang banyak lapangan kerjanya."],
+["Suatu keadaan berada dalam kesempatan kerja penuh jika …","semua faktor produksi dan pelaku ikut serta dalam aktivitas ekonomi","pemerintah ikut berperan dalam perekonomian","jumlah lowongan lebih sedikit dari pencari kerja","hanya sebagian faktor produksi yang dipakai","Kesempatan kerja penuh: seluruh sumber daya, terutama tenaga kerja yang mau bekerja, terserap dalam kegiatan ekonomi."],
+["Dunia usaha mengeluhkan lulusan sekolah yang belum siap kerja. Solusi yang tepat adalah …","menyesuaikan kurikulum pendidikan dengan kebutuhan dunia usaha","setiap perusahaan melatih pegawai sebelum bekerja","menambah jumlah lembaga pendidikan","menaikkan upah minimum","Kurikulum yang sesuai kebutuhan industri (link and match) membuat lulusan memiliki kompetensi yang dibutuhkan."],
+["Dasar pemberian upah: (1) permintaan dan penawaran, (2) keterampilan, (3) upah minimum regional, (4) kesepakatan pemberi dan penerima kerja. Yang benar adalah …","1), 2), 3), dan 4)","1), 2), dan 3)","1) dan 3)","hanya 4)","Upah dipengaruhi pasar tenaga kerja, keterampilan, ketentuan upah minimum, dan disepakati kedua pihak."],
+["Sistem pengupahan di Indonesia ditunjukkan oleh: (1) permintaan-penawaran kerja, (2) kesepakatan pemberi dan penerima kerja, (3) penetapan upah minimum, (4) ditentukan oleh masyarakat, (5) disesuaikan kebutuhan penerima kerja.","1), 2), dan 3)","1), 2), dan 4)","2), 3), dan 4)","3), 4), dan 5)","Upah ditentukan mekanisme pasar kerja, disepakati kedua pihak, dan dibatasi upah minimum dari pemerintah."],
+["Peran penting pemerintah dalam penentuan upah adalah sebagai …","perantara antara pengusaha dan pekerja","pembuat kebijakan tarif pajak pekerja","pengatur upah tiap perusahaan sesuai produksinya","pengawas pengelolaan upah di perusahaan","Pemerintah menengahi kepentingan kedua pihak dan menetapkan upah minimum agar pekerja terlindungi."],
+["Pak Mahdi mengerjakan sawah Pak Burhan. Dari 2 ton beras, masing-masing mendapat 1 ton. Sistem upahnya adalah upah …","bagi hasil","premi","borongan","skala berubah","Upah dibayar dengan membagi hasil produksi sesuai kesepakatan: sistem bagi hasil."],
+["Dampak positif penyaluran TKI ke luar negeri bagi Indonesia adalah …","menambah devisa negara","mengurangi tindak kriminal","meningkatkan investasi ke luar negeri","menurunkan jumlah penduduk","Penghasilan TKI yang dikirim ke tanah air menjadi sumber devisa."],
+["Negara berkembang dapat mengatasi pengangguran dengan …","proyek padat karya","proyek padat modal","modernisasi alat-alat produksi","mengurangi produksi","Padat karya banyak menyerap tenaga manusia sehingga membuka lapangan kerja."],
+["Yang bukan tugas Dewan Pengupahan Provinsi dalam memberi saran kepada gubernur adalah dalam rangka …","menyelesaikan perselisihan pekerja dengan perusahaan","penetapan upah minimum provinsi (UMP)","penetapan upah minimum kabupaten/kota","menyiapkan bahan perumusan sistem pengupahan nasional","Dewan Pengupahan memberi saran soal upah minimum dan sistem pengupahan, bukan menyelesaikan perselisihan."],
+["Yang BUKAN peran BUMN adalah …",["menjadi sumber penerimaan negara","mencari laba sebesar-besarnya","penyeimbang kekuatan swasta yang besar","membantu pengembangan usaha kecil/koperasi","memonopoli barang kebutuhan masyarakat"],[1,4],"BUMN berperan melayani masyarakat dan menyeimbangkan swasta, bukan mengejar laba semata atau memonopoli."],
+["Yang BUKAN fungsi manajemen adalah …",["perencanaan","pengawasan","pengelolaan","pengarahan","penyatuan"],[2,4],"Fungsi manajemen: perencanaan, pengorganisasian, pengarahan, dan pengawasan."],
+["Tinggi rendahnya pendapatan nasional dipengaruhi oleh faktor …",["kualitas SDM","ketersediaan modal","biaya produksi","stabilitas politik","penggunaan teknologi"],[0,1,3,4],"SDM, modal, stabilitas politik, dan teknologi mempengaruhi kemampuan negara menghasilkan barang dan jasa."],
+["Penggolongan tenaga kerja menurut fungsi pokok dalam perusahaan adalah bagian …",["produksi","pemasaran","kebersihan","keuangan","ekspedisi"],[0,1,3],"Fungsi pokok: produksi, pemasaran, keuangan (dan personalia). Kebersihan dan ekspedisi bersifat penunjang."],
+["Yang BUKAN anggota Dewan Pengupahan adalah unsur …",["pemerintah","kepolisian","pengusaha","mahasiswa","buruh/pekerja"],[1,3],"Dewan Pengupahan terdiri atas pemerintah, pengusaha, serikat pekerja, serta perguruan tinggi dan pakar."],
+["Badan usaha di Indonesia didirikan dengan tujuan utama …","memperoleh keuntungan (laba)","mengurangi lapangan kerja","menghindari pajak negara","menyaingi pemerintah","Badan usaha menghasilkan barang dan jasa dengan tujuan memperoleh laba."],
+["Perusahaan adalah tempat berlangsungnya kegiatan produksi yang dikelola oleh …","badan usaha","pemerintah desa","konsumen","lembaga pendidikan","Perusahaan adalah kesatuan teknis; pengelolanya adalah badan usaha."],
+["BUMN dikelompokkan menjadi dua, yaitu persero dan …","perum","firma","CV","perjan","Dua bentuk BUMN: Persero dan Perum."],
+["BUMD adalah badan usaha yang modalnya seluruh/sebagian besar dimiliki daerah. Hal ini tercantum dalam …","UU No. 23 Tahun 2014 tentang Pemerintahan Daerah","UU No. 19 Tahun 2003 tentang BUMN","UU No. 25 Tahun 1992 tentang Perkoperasian","UU No. 13 Tahun 2003 tentang Ketenagakerjaan","BUMD diatur dalam regulasi pemerintahan daerah, bukan UU BUMN atau Perkoperasian."],
+["Koperasi di Indonesia memiliki asas …","kekeluargaan","persaingan bebas","individualisme","kapitalisme","Asas koperasi adalah kekeluargaan (gotong royong)."],
+["“Pendapatan nasional adalah pendapatan dasar yang dikonsumsi langsung pada tahun yang sama.” Definisi ini menurut …","Irving Fisher","Alfred Marshall","Simon Kuznets","Adam Smith","Irving Fisher mendefinisikan pendapatan nasional dari sisi barang dan jasa yang benar-benar dikonsumsi."],
+["Jumlah barang dan jasa rata-rata yang tersedia bagi setiap penduduk dalam satu periode disebut …","pendapatan per kapita","produk domestik bruto","inflasi","pendapatan disposabel","Pendapatan per kapita = pendapatan nasional ÷ jumlah penduduk."],
+["Anggota Dewan Pengupahan Nasional (Depenas) diangkat dan diberhentikan oleh …","Presiden","Menteri Keuangan","Gubernur","DPR","Anggota Depenas diangkat dan diberhentikan oleh Presiden."],
+["Penurunan kegiatan ekonomi dapat menyebabkan pengangguran …","konjungtur (siklikal)","friksional","musiman","struktural","Pengangguran konjungtur terjadi akibat turunnya aktivitas ekonomi (resesi)."],
+["Sistem upah yang didasarkan pada kesepakatan pemberi dan penerima kerja atas hasil pekerjaan disebut upah …","borongan","premi","skala berubah","jangka waktu","Upah borongan disepakati berdasarkan volume atau hasil pekerjaan tertentu."]
+];
+var OK=["Mantap! Kamu hebat!","Yeay, benar sekali!","Keren, pertahankan ya!","Tepat! Tio bangga padamu!"];
+var NO=["Tidak apa-apa, salah itu bagian dari belajar.","Hampir! Yuk pahami penjelasannya.","Semangat, soal berikutnya pasti bisa!","Tenang, Tio temani sampai paham."];
+var app=document.getElementById("app"),S;
+function isK(q){return Array.isArray(q[1])}
+function tio(m){var mo=m==="sad"?'<path d="M26 45q6-5 12 0" fill="none" stroke="#6b3b2a" stroke-width="2.5" stroke-linecap="round"/>':'<path d="M25 41q7 9 14 0z" fill="#6b3b2a"/>';
+return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="24" fill="#ffd9b3"/><path d="M12 22q20-22 40 0v6H12z" fill="#1d1d28"/><rect x="10" y="26" width="44" height="5" rx="2.5" fill="#d9a441"/><circle cx="23" cy="38" r="3" fill="#2b2118"/><circle cx="41" cy="38" r="3" fill="#2b2118"/><circle cx="22" cy="38" r="1" fill="#fff"/><circle cx="40" cy="38" r="1" fill="#fff"/><circle cx="16" cy="45" r="4" fill="#ff9aa8" opacity=".6"/><circle cx="48" cy="45" r="4" fill="#ff9aa8" opacity=".6"/>'+mo+'</svg>'}
+function say(m,t,h){return '<div class="tio pop">'+tio(m)+'<div class="bub lg">'+(h?'<b>'+h+'</b>':'')+t+'</div></div>'}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function start(){S={i:0,sc:0,tp:[0,0,0,0],sel:[]};
+app.innerHTML='<div class="lg card"><h1>Kuis Ekonomi Kelas XI</h1><p>Sumatif Akhir Semester Ganjil · 40 soal</p>'+say("ok","Halo, aku Tio! Setiap selesai menjawab, aku jelaskan jawabannya. Ada soal pilihan ganda, pilihan ganda kompleks (jawaban lebih dari satu), dan isian. Siap?","Halo!")+'<button class="btn" id="go">Mulai kuis</button></div>';
+document.getElementById("go").onclick=render}
+function render(){var q=Q[S.i],k=isK(q),h="",lab=S.i<25?"Pilihan ganda":S.i<30?"Pilihan ganda kompleks":"Isian";S.sel=[];
+if(k){q[1].forEach(function(o,n){h+='<button class="opt" data-k="'+n+'" aria-pressed="false">'+String.fromCharCode(97+n)+'. '+o+'</button>'})}
+else{shuffle([1,2,3,4]).forEach(function(n,p){h+='<button class="opt" data-k="'+n+'">'+String.fromCharCode(97+p)+'. '+q[n]+'</button>'})}
+app.innerHTML='<div class="lg card"><div class="top"><span>Soal '+(S.i+1)+' dari 40</span><span>Skor '+S.sc+'</span></div><div class="bar"><i style="width:'+(S.i/40*100)+'%"></i></div><span class="tag">'+lab+' · '+BAB[T[S.i]]+'</span><h2>'+q[0]+'</h2>'+(k?'<p class="hint">Pilih semua jawaban yang benar, lalu tekan Periksa.</p>':'')+'<div id="ops">'+h+'</div><div id="fb"></div></div>';
+document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){var n=+b.dataset.k;if(!k)return grade(n===1,n);var x=S.sel.indexOf(n);x<0?S.sel.push(n):S.sel.splice(x,1);b.classList.toggle("sel",x<0);b.setAttribute("aria-pressed",x<0);ck()}});
+if(k)document.getElementById("fb").innerHTML='<div class="sp"></div><button class="btn" id="ck" disabled style="opacity:.55">Periksa jawaban</button>'}
+function ck(){var b=document.getElementById("ck");b.disabled=!S.sel.length;b.style.opacity=S.sel.length?1:.55;b.onclick=function(){var a=Q[S.i][2],g=S.sel.length===a.length&&a.every(function(x){return S.sel.indexOf(x)>-1});grade(g,null)}}
+function grade(good,pick){var q=Q[S.i],k=isK(q),a=k?q[2]:null;
+if(good){S.sc++;S.tp[T[S.i]]++}
+document.querySelectorAll(".opt").forEach(function(b){var v=+b.dataset.k;b.disabled=true;b.classList.remove("sel");var right=k?a.indexOf(v)>-1:v===1,chosen=k?S.sel.indexOf(v)>-1:v===pick;
+if(right)b.classList.add("ok");else if(chosen)b.classList.add("no")});
+var last=S.i===39,m=good?OK:NO;
+document.getElementById("fb").innerHTML=say(good?"ok":"sad",k?q[3]:q[5],(good?"✅ ":"❌ ")+m[Math.floor(Math.random()*4)])+'<button class="btn" id="nx">'+(last?"Lihat hasil":"Soal berikutnya")+'</button>';
+var nx=document.getElementById("nx");nx.onclick=function(){last?finish():(S.i++,render())};nx.scrollIntoView({block:"nearest",behavior:"smooth"})}
+function finish(){var n=Math.round(S.sc/40*100),tot=[0,0,0,0],r="";T.forEach(function(t){tot[t]++});
+var msg=n>=85?"Luar biasa! Kamu siap menghadapi sumatif.":n>=70?"Bagus sekali! Sedikit lagi sempurna.":n>=50?"Lumayan! Ulangi materi yang masih kurang ya.":"Jangan menyerah. Yuk ulangi, Tio selalu di sini!";
+BAB.forEach(function(b,i){r+='<div class="row"><span>'+b+'</span><b>'+S.tp[i]+'/'+tot[i]+'</b></div>'});
+app.innerHTML='<div class="lg card"><p>Hasil akhir</p><div class="big">'+n+'</div><p>'+S.sc+' benar dari 40 soal</p>'+say(n>=70?"ok":"sad",msg,"Kata Tio")+r+'<div class="sp"></div><button class="btn" id="re">Ulangi kuis</button></div>';
+document.getElementById("re").onclick=start}
+start();
+</script>
+</body>
+</html>
